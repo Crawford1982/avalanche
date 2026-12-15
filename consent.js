@@ -52,7 +52,6 @@
     if (!ADSENSE) return;
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE;
     s.crossOrigin = "anonymous";
     document.head.appendChild(s);
   }
