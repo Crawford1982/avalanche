@@ -11,13 +11,6 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7456369134052118" crossorigin="anonymous"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0e12">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BE3PP167W"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3BE3PP167W');
-  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>Debt Avalanche vs Snowball in 1,000 UK Scenarios</title>
   <meta name="description" content="Explore 1,000 modelled UK debt scenarios. Compare interest costs, time to the first cleared balance and when both repayment methods give the same result.">
@@ -124,6 +117,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     .skip-link:focus { top: 16px; }
     code { font-family: ui-monospace, monospace; font-size: 0.85rem; background: var(--surface); padding: 2px 6px; border-radius: 4px; }
   </style>
+
 <script src="/consent.js" data-ga-id="G-3BE3PP167W" data-adsense="ca-pub-7456369134052118"></script>
 </head>
 <body>
@@ -138,12 +132,12 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     </nav>
   </header>
   <div class="container" id="main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Calculator</a> → <a href="/blog/">Blog</a> → <span aria-current="page">1,000 scenarios study</span></nav>
-    <a href="/blog/" class="back">← Blog</a>
-    <h1>We Analysed 1,000 UK Debt Scenarios — Here's When Snowball Actually Beats Avalanche</h1>
-    <p class="article-meta">Published 2 April 2026 · Last reviewed 2 April 2026 · Research · About 12 min read · <a href="/about.html" class="author-link">Avalanche vs Snowball</a></p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Calculator</a> â†’ <a href="/blog/">Blog</a> â†’ <span aria-current="page">1,000 scenarios study</span></nav>
+    <a href="/blog/" class="back">â† Blog</a>
+    <h1>We Analysed 1,000 UK Debt Scenarios â€” Here's When Snowball Actually Beats Avalanche</h1>
+    <p class="article-meta">Published 2 April 2026 Â· Last reviewed 2 April 2026 Â· Research Â· About 12 min read Â· <a href="/about.html" class="author-link">Avalanche vs Snowball</a></p>
 
-    <p class="lede">Everyone says the <strong>debt avalanche</strong> saves more money than the <strong>debt snowball</strong>. We wanted numbers, not vibes — so we ran <strong>one thousand random but realistic UK-style debt portfolios</strong> through the <em>exact same payoff engine</em> as our <a href="/">free calculator</a>. Here is what happened.</p>
+    <p class="lede">Everyone says the <strong>debt avalanche</strong> saves more money than the <strong>debt snowball</strong>. We wanted numbers, not vibes â€” so we ran <strong>one thousand random but realistic UK-style debt portfolios</strong> through the <em>exact same payoff engine</em> as our <a href="/">free calculator</a>. Here is what happened.</p>
 
     <figure class="article-figure">
       <img src="/blog/images/study-1000-scenarios-chart.svg" alt="Bar chart: in 85.4% of scenarios avalanche paid less total interest than snowball, 13.7% tied, 0.9% snowball paid less" width="420" height="180" loading="eager">
@@ -157,15 +151,15 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     </div>
 
     <h2>Why we did this</h2>
-    <p>Search results are full of opinion pieces. We already publish a calculator that compares avalanche and snowball transparently — so we could stress-test the conventional wisdom at scale. The question: across many different balances, APRs, numbers of debts, and extra payment levels, how often does each method actually win on <strong>total interest</strong> and on <strong>time to debt-free</strong>?</p>
+    <p>Search results are full of opinion pieces. We already publish a calculator that compares avalanche and snowball transparently â€” so we could stress-test the conventional wisdom at scale. The question: across many different balances, APRs, numbers of debts, and extra payment levels, how often does each method actually win on <strong>total interest</strong> and on <strong>time to debt-free</strong>?</p>
 
     <h2>Methodology (so you can reproduce it)</h2>
     <p>We implemented the calculator's monthly loop in Node.js line-for-line with the JavaScript in <code>index.html</code>: apply monthly interest, pay minimums on every open debt, then apply the full extra payment to the priority debt (highest APR for avalanche, smallest balance for snowball). We capped runs at 600 months, matching the site.</p>
     <p>Each scenario included:</p>
     <ul>
-      <li><strong>2–6 debts</strong> with random splits of a total balance between roughly £1,500 and £48,000</li>
+      <li><strong>2â€“6 debts</strong> with random splits of a total balance between roughly Â£1,500 and Â£48,000</li>
       <li><strong>APR</strong> per debt drawn uniformly between ~6% and ~40% (typical UK unsecured range)</li>
-      <li><strong>Minimum payments</strong> set in a UK-realistic way (interest plus at least 1% of balance, floor £25), so minimums always clear interest with headroom</li>
+      <li><strong>Minimum payments</strong> set in a UK-realistic way (interest plus at least 1% of balance, floor Â£25), so minimums always clear interest with headroom</li>
       <li><strong>Extra monthly payment</strong> randomised as a multiple of total minimums (so some people are barely over minimums, others are aggressive)</li>
     </ul>
     <p>We used a <strong>seeded pseudo-random generator</strong> (<code>seed = 20260402</code>) so anyone can re-run our open script and get <em>identical</em> figures. The script lives in the site repository: <code>scripts/simulate-1000.mjs</code>.</p>
@@ -181,16 +175,16 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         <tr><td>Snowball strictly lower interest than avalanche</td><td>9 / 1,000 (0.9%)</td></tr>
         <tr><td>Avalanche faster or equal in months to debt-free</td><td>741 / 1,000 (74.1%)</td></tr>
         <tr><td>Snowball faster in months (may still cost more interest)</td><td>259 / 1,000 (25.9%)</td></tr>
-        <tr><td>Median extra interest if you chose snowball vs avalanche (all scenarios)</td><td>£679</td></tr>
-        <tr><td>75th percentile of that gap</td><td>£1,684</td></tr>
-        <tr><td>90th percentile</td><td>£2,913</td></tr>
-        <tr><td>Largest interest gap (avalanche advantage)</td><td>£6,555</td></tr>
+        <tr><td>Median extra interest if you chose snowball vs avalanche (all scenarios)</td><td>Â£679</td></tr>
+        <tr><td>75th percentile of that gap</td><td>Â£1,684</td></tr>
+        <tr><td>90th percentile</td><td>Â£2,913</td></tr>
+        <tr><td>Largest interest gap (avalanche advantage)</td><td>Â£6,555</td></tr>
       </tbody>
     </table>
-    <p>The &quot;median gap&quot; is the middle value of <em>(snowball total interest − avalanche total interest)</em> across all 1,000 runs. Positive means avalanche was cheaper; in most realistic UK mixes, the difference is hundreds to a few thousand pounds.</p>
+    <p>The &quot;median gap&quot; is the middle value of <em>(snowball total interest âˆ’ avalanche total interest)</em> across all 1,000 runs. Positive means avalanche was cheaper; in most realistic UK mixes, the difference is hundreds to a few thousand pounds.</p>
 
     <h2>By number of debts</h2>
-    <p>Ties cluster heavily with <strong>two debts</strong> — when there are only two orderings, avalanche and snowball often attack the same account first (when the expensive debt is also the smaller one). With more debts, pure ties become rarer and avalanche's advantage grows.</p>
+    <p>Ties cluster heavily with <strong>two debts</strong> â€” when there are only two orderings, avalanche and snowball often attack the same account first (when the expensive debt is also the smaller one). With more debts, pure ties become rarer and avalanche's advantage grows.</p>
     <table>
       <thead>
         <tr><th>Debts</th><th>Scenarios</th><th>Avalanche wins</th><th>Tie</th><th>Snowball wins</th></tr>
@@ -205,29 +199,29 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     </table>
 
     <h2>When does snowball &quot;win&quot;?</h2>
-    <p>In this simulation, <strong>snowball beat avalanche on total interest in fewer than 1% of cases</strong>. That matches the theory: snowball can only beat avalanche on interest when the orderings cause strictly different payment paths that accidentally reduce interest — extremely unusual. More often, the methods <strong>tie</strong> because they start on the same debt (highest rate = smallest balance).</p>
-    <p><strong>Months</strong> are a different story: snowball cleared all debts in fewer calendar months in about <strong>26%</strong> of runs. That does <em>not</em> mean snowball was cheaper — it can finish sooner in edge cases while still costing more interest overall. Always compare both metrics with <a href="/">your own numbers</a>.</p>
+    <p>In this simulation, <strong>snowball beat avalanche on total interest in fewer than 1% of cases</strong>. That matches the theory: snowball can only beat avalanche on interest when the orderings cause strictly different payment paths that accidentally reduce interest â€” extremely unusual. More often, the methods <strong>tie</strong> because they start on the same debt (highest rate = smallest balance).</p>
+    <p><strong>Months</strong> are a different story: snowball cleared all debts in fewer calendar months in about <strong>26%</strong> of runs. That does <em>not</em> mean snowball was cheaper â€” it can finish sooner in edge cases while still costing more interest overall. Always compare both metrics with <a href="/">your own numbers</a>.</p>
 
     <h2>Limitations</h2>
     <ul>
-      <li>Simulated data, not bank records — reality includes fees, 0% deals, payment holidays, and behaviour change.</li>
+      <li>Simulated data, not bank records â€” reality includes fees, 0% deals, payment holidays, and behaviour change.</li>
       <li>We did not model balance transfers or overdrafts separately; APRs are generic unsecured credit.</li>
       <li>Psychology matters: the best method is still the one you stick to. Our study measures interest, not motivation.</li>
     </ul>
 
     <div class="cta">
-      <p><strong>Run your own scenario</strong> — no spreadsheet required. Use the <a href="/">free avalanche vs snowball calculator</a> to plug in your balances, APRs, and extra payment. You get the same engine this study used.</p>
+      <p><strong>Run your own scenario</strong> â€” no spreadsheet required. Use the <a href="/">free avalanche vs snowball calculator</a> to plug in your balances, APRs, and extra payment. You get the same engine this study used.</p>
     </div>
 
     <h2>Related reading</h2>
-    <p>For the conceptual background, read <a href="/blog/debt-avalanche-vs-snowball-which-saves-more-uk.html">Debt Avalanche vs Snowball: Which Saves More Money in the UK?</a> and our <a href="/blog/how-to-pay-off-10000-debt-avalanche-snowball-worked-example.html">£10,000 worked example</a>. If you are weighing a consolidation loan, see <a href="/blog/debt-consolidation-vs-avalanche-snowball-uk.html">Debt Consolidation vs Avalanche &amp; Snowball</a>.</p>
+    <p>For the conceptual background, read <a href="/blog/debt-avalanche-vs-snowball-which-saves-more-uk.html">Debt Avalanche vs Snowball: Which Saves More Money in the UK?</a> and our <a href="/blog/how-to-pay-off-10000-debt-avalanche-snowball-worked-example.html">Â£10,000 worked example</a>. If you are weighing a consolidation loan, see <a href="/blog/debt-consolidation-vs-avalanche-snowball-uk.html">Debt Consolidation vs Avalanche &amp; Snowball</a>.</p>
 
     <aside class="related-articles">
       <h3>Related articles</h3>
       <ul>
         <li><a href="/blog/debt-avalanche-vs-snowball-which-saves-more-uk.html">Debt Avalanche vs Snowball: Which Saves More Money in the UK?</a></li>
-        <li><a href="/blog/how-to-pay-off-10000-debt-avalanche-snowball-worked-example.html">How to Pay Off £10,000 of Debt — Worked Example</a></li>
-        <li><a href="/blog/real-cost-minimum-payments-uk-credit-cards.html">Credit Card Minimum Payment UK — The Real Cost</a></li>
+        <li><a href="/blog/how-to-pay-off-10000-debt-avalanche-snowball-worked-example.html">How to Pay Off Â£10,000 of Debt â€” Worked Example</a></li>
+        <li><a href="/blog/real-cost-minimum-payments-uk-credit-cards.html">Credit Card Minimum Payment UK â€” The Real Cost</a></li>
         <li><a href="/blog/how-long-to-pay-off-credit-card-minimum-payments-uk.html">How Long to Pay Off a Credit Card on Minimum Payments?</a></li>
         <li><a href="/blog/debt-avalanche-method-uk-guide.html">The Debt Avalanche Method: Step-by-Step UK Guide</a></li>
         <li><a href="/blog/debt-snowball-method-uk-guide.html">The Debt Snowball Method: Step-by-Step UK Guide</a></li>
@@ -243,7 +237,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="site-footer">
-      © <span id="footerYear"></span> Avalanche vs Snowball · <a href="/privacy.html">Privacy</a> · <a href="/about.html">About</a>
+      Â© <span id="footerYear"></span> Avalanche vs Snowball Â· <a href="/privacy.html">Privacy</a> Â· <a href="/about.html">About</a>
     </footer>
   </div>
 <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
