@@ -166,15 +166,15 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 
     <div class="stat-row">
       <div class="stat-card">
-        <div class="big">85.4%</div>
+        <div class="big">86.3%</div>
         <div class="label">of scenarios: avalanche paid less interest</div>
       </div>
       <div class="stat-card">
-        <div class="big">£679</div>
+        <div class="big">£413</div>
         <div class="label">median extra interest cost if you chose snowball</div>
       </div>
       <div class="stat-card">
-        <div class="big">0.9%</div>
+        <div class="big">0%</div>
         <div class="label">of scenarios: snowball beat avalanche on interest</div>
       </div>
     </div>
@@ -199,7 +199,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         <tr><td class="label">Personal loan</td><td>£4,500</td><td>9.9%</td><td>£110</td></tr>
       </tbody>
     </table>
-    <p>Both methods attack the store card first (it is both the smallest balance <em>and</em> the highest APR). After that, both move to the credit card, then the loan — same order throughout. Result: avalanche and snowball produce nearly identical results. The interest gap is under £100. This is the scenario where it barely matters which method you pick.</p>
+    <p>Both methods attack the store card first (it is both the smallest balance <em>and</em> the highest APR). After that, both move to the credit card, then the loan, in the same order throughout. Result: both methods take 33 months and cost about £1,593 in interest. This is the scenario where it makes no difference which you pick.</p>
 
     <h3>Example 2 — Medium gap (balances and rates partially misaligned)</h3>
     <table class="data-table">
@@ -211,8 +211,8 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       </tbody>
     </table>
     <p><strong>Avalanche order:</strong> Store card (34.9%) → Credit card (22.9%) → Personal loan (9.9%). Attacks the expensive debt first.</p>
-    <p><strong>Snowball order:</strong> Personal loan (£800, cheapest!) → Store card → Credit card. Spends the first 8–9 months clearing the cheapest debt while the 34.9% store card grows.</p>
-    <p>Result: avalanche saves approximately <strong>£320</strong> more than snowball. That is the cost of clearing the cheap loan first — about £33 of wasted interest per month while the expensive store card runs.</p>
+    <p><strong>Snowball order:</strong> Personal loan (£800, cheapest!) → Store card → Credit card. Spends the first 7 months clearing the cheapest debt while the 34.9% store card grows.</p>
+    <p>Result: avalanche saves approximately <strong>£330</strong> more than snowball, and finishes a month sooner. That is the cost of clearing the cheap loan first.</p>
 
     <h3>Example 3 — Large gap (biggest debt has highest rate)</h3>
     <table class="data-table">
@@ -220,12 +220,12 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <tbody>
         <tr><td class="label">Personal loan</td><td>£600</td><td>7.9%</td><td>£20</td></tr>
         <tr><td class="label">Store card</td><td>£1,200</td><td>34.9%</td><td>£40</td></tr>
-        <tr><td class="label">Credit card</td><td>£6,500</td><td>29.9%</td><td>£140</td></tr>
+        <tr><td class="label">Credit card</td><td>£6,500</td><td>29.9%</td><td>£230</td></tr>
       </tbody>
     </table>
     <p><strong>Avalanche order:</strong> Store card (34.9%) → Credit card (29.9%) → Personal loan (7.9%). Attacks the two expensive accounts while the cheap loan ticks along.</p>
     <p><strong>Snowball order:</strong> Personal loan (£600) → Store card (£1,200) → Credit card (£6,500, the most expensive debt by far!). The 29.9% credit card — the biggest debt — is left accumulating significant interest while the two smaller cheaper debts are cleared first.</p>
-    <p>Result: avalanche saves approximately <strong>£1,100–1,400</strong> more than snowball. The credit card generates about £160/month in interest when the balance is high — leaving it untouched for 8–10 months while you clear the cheap loan and mid-size store card is very expensive.</p>
+    <p>Result: avalanche saves approximately <strong>£280</strong> more than snowball. The credit card generates about £160 a month in interest at the start, so leaving it for about 14 months while the two smaller debts are cleared adds to the bill.</p>
 
     <h2>The interest gap in numbers: all three scenarios</h2>
     <table class="data-table">
@@ -235,21 +235,21 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <tbody>
         <tr>
           <td class="label">Example 1 (aligned)</td>
-          <td class="avl">~£1,950</td>
-          <td class="snw">~£2,010</td>
-          <td class="gap">~£60</td>
+          <td class="avl">~£1,590</td>
+          <td class="snw">~£1,590</td>
+          <td class="gap">£0</td>
         </tr>
         <tr>
           <td class="label">Example 2 (partial mis-align)</td>
-          <td class="avl">~£2,180</td>
-          <td class="snw">~£2,500</td>
-          <td class="gap">~£320</td>
+          <td class="avl">~£2,340</td>
+          <td class="snw">~£2,680</td>
+          <td class="gap">~£330</td>
         </tr>
         <tr>
           <td class="label">Example 3 (big mis-align)</td>
-          <td class="avl">~£3,100</td>
-          <td class="snw">~£4,400</td>
-          <td class="gap">~£1,300</td>
+          <td class="avl">~£3,410</td>
+          <td class="snw">~£3,700</td>
+          <td class="gap">~£280</td>
         </tr>
       </tbody>
     </table>
@@ -281,11 +281,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <h2>What the 1,000-scenario data shows</h2>
     <p>We ran 1,000 random but realistic UK-style debt portfolios through the same calculation engine as the free calculator. Each scenario had 2–6 debts with APRs ranging from 6% to 40% (the realistic UK unsecured range), minimum payments set at UK-realistic levels, and random extra payment amounts. The results:</p>
     <ul>
-      <li><strong>85.4%</strong> of scenarios: avalanche produced strictly lower total interest than snowball.</li>
+      <li><strong>86.3%</strong> of scenarios: avalanche produced strictly lower total interest than snowball.</li>
       <li><strong>13.7%</strong> of scenarios: exact tie (both methods attacked the same debt first throughout, because highest-APR matched smallest-balance).</li>
-      <li><strong>0.9%</strong> of scenarios (9 out of 1,000): snowball beat avalanche on total interest — genuinely rare edge cases.</li>
-      <li><strong>Median extra interest cost</strong> of snowball over avalanche: £679.</li>
-      <li><strong>90th percentile extra cost:</strong> £2,913 — one in ten people choosing snowball over avalanche paid nearly £3,000 more.</li>
+      <li><strong>0%</strong> of scenarios: snowball never beat avalanche on total interest.</li>
+      <li><strong>Median extra interest cost</strong> of snowball over avalanche: £413.</li>
+      <li><strong>90th percentile extra cost:</strong> £2,176 — one in ten people choosing snowball over avalanche paid more than £2,000 extra.</li>
     </ul>
     <p>The full methodology and data tables are in the <a href="/blog/1000-uk-debt-scenarios-avalanche-vs-snowball-study.html">1,000 UK debt scenarios study</a>. Everything in that article is reproducible — we used a seeded random generator so anyone can verify the results.</p>
 
@@ -298,7 +298,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 
     <h2>When might snowball still make sense?</h2>
     <p>Some people choose snowball because <strong>motivation matters more to them than the extra interest</strong>. If you've struggled to stay on a plan before, knocking out a small balance quickly can feel like a real win and help you keep going. The snowball's power is psychological: clearing an account entirely — eliminating a monthly direct debit, receiving a zero-balance statement — provides concrete evidence that the plan is working.</p>
-    <p>Even then, it is worth running both strategies in the <a href="/">calculator</a> so you know the real cost: sometimes the gap is a few hundred pounds, sometimes thousands. Seeing that number can help you decide whether the psychological benefit is worth it to you. If the gap is £80, snowball might be the right call. If the gap is £1,200, that is a lot to pay for motivation — especially when there are other ways to build early momentum.</p>
+    <p>Even then, it is worth running both strategies in the <a href="/">calculator</a> so you know the real cost: sometimes the gap is nothing, sometimes thousands. Seeing that number can help you decide whether the psychological benefit is worth it to you. If the gap is £80, snowball might be the right call. If the gap is £1,200, that is a lot to pay for motivation — especially when there are other ways to build early momentum.</p>
     <p>A common middle ground is a <strong>hybrid approach</strong>: use snowball to quickly clear one or two very small debts (removing monthly obligations and gaining early wins), then switch to avalanche for the remaining larger balances. You get the psychological boost without sacrificing the full mathematical advantage.</p>
 
     <h2>UK-specific considerations</h2>
@@ -307,13 +307,13 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <li><strong>Credit card APRs</strong> are commonly 20–29% for standard cards, and 34–40% for store and retail cards.</li>
       <li><strong>Arranged overdrafts</strong> sit at around 39.9% EAR at most high-street banks — often the most expensive debt in a UK household's portfolio. See <a href="/blog/how-to-pay-off-overdraft-uk.html">how to pay off overdraft debt</a> for specific guidance.</li>
       <li><strong>Minimum payments</strong> on UK credit cards are typically 1–2% of balance or £25, whichever is higher. That keeps balances alive for years if you only pay the minimum — see <a href="/blog/real-cost-minimum-payments-uk-credit-cards.html">the real cost of minimum payments</a>.</li>
-      <li>Even a small extra monthly payment directed at the right debt (avalanche) dramatically shortens your payoff time and reduces total interest. Adding £100/month on a £3,000 credit card at 24.9% APR can cut the payoff time from over 25 years to under 3 years.</li>
+      <li>Even a small extra monthly payment directed at the right debt (avalanche) dramatically shortens your payoff time and reduces total interest. Paying a fixed £192 a month (about £100 more than the first minimum) clears a £3,000 card at 24.9% APR in under two years, against around 15 years on a shrinking minimum.</li>
     </ul>
 
     <h2>Key takeaways</h2>
     <ul>
-      <li><strong>Avalanche</strong> (highest APR first) saves more money in approximately 85% of realistic UK debt scenarios — often by hundreds to thousands of pounds.</li>
-      <li><strong>Snowball</strong> (smallest balance first) can help with motivation but typically costs more in interest — the median extra cost in our study was £679.</li>
+      <li><strong>Avalanche</strong> (highest APR first) saves more money in approximately 86% of realistic UK debt scenarios — often by hundreds of pounds, sometimes thousands.</li>
+      <li><strong>Snowball</strong> (smallest balance first) can help with motivation but typically costs more in interest — the median extra cost in our study was £413.</li>
       <li>The gap is small or zero when your debts happen to have similar APRs, or when the highest-rate debt is also the smallest balance. The gap is large when your biggest balance also has the highest rate.</li>
       <li>A hybrid (snowball to clear 1–2 tiny debts, then avalanche) captures some motivational benefit without the full interest cost of a pure snowball.</li>
       <li>The only way to know for your situation is to run your real numbers — balances, APRs, minimums, and extra payment — in a <a href="/">side-by-side calculator</a>.</li>

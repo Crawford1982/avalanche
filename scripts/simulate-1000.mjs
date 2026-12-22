@@ -12,6 +12,7 @@ function simulate(debtList, extra, priorityFn) {
   let totalInterest = 0;
   let month = 0;
   const MAX_MONTHS = 600;
+  const budget = extra + debtList.reduce((s, d) => s + d.minPayment, 0);
 
   while (state.some((d) => d.balance > 0) && month < MAX_MONTHS) {
     month++;
@@ -22,21 +23,16 @@ function simulate(debtList, extra, priorityFn) {
         d.balance += interest;
       }
     });
-    let remaining = extra;
-    state.forEach((d) => {
-      if (d.balance > 0) {
-        const pay = Math.min(d.balance, d.minPayment);
-        d.balance = Math.max(0, d.balance - pay);
-        if (d.balance === 0 && d.paidOffMonth === null) d.paidOffMonth = month;
-      }
-    });
-    const active = state.filter((d) => d.balance > 0).sort(priorityFn);
-    if (active.length > 0 && remaining > 0) {
-      const target = active[0];
-      const pay = Math.min(target.balance, remaining);
-      target.balance = Math.max(0, target.balance - pay);
-      if (target.balance === 0 && target.paidOffMonth === null) target.paidOffMonth = month;
-    }
+    // The monthly budget stays the same, so a cleared debt's minimum rolls on to the next
+    let remaining = budget;
+    const pay = (d, amount) => {
+      const paid = Math.min(d.balance, amount, remaining);
+      d.balance = d.balance - paid < 0.005 ? 0 : d.balance - paid;
+      remaining -= paid;
+      if (d.balance === 0 && d.paidOffMonth === null) d.paidOffMonth = month;
+    };
+    state.forEach(d => { if (d.balance > 0) pay(d, d.minPayment); });
+    state.filter(d => d.balance > 0).sort(priorityFn).forEach(d => pay(d, remaining));
   }
   return {
     months: month,

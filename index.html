@@ -230,6 +230,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   /* ---- SKIP LINK (a11y) ---- */
   .skip-link { position: absolute; top: -100px; left: 16px; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; z-index: 100; transition: top 0.2s; }
   .skip-link:focus { top: 16px; outline: 2px solid var(--text); outline-offset: 2px; }
+  p a:not([class]) { color: #7aa7ff; }
 </style>
 <script type="application/ld+json" data-seo-enhancement="2026-05-20">
 {
@@ -359,7 +360,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <div class="seo-intro">
       <p>The debt avalanche works by tackling your most expensive debt first. You pay the minimum on every debt you owe, then put any extra money toward the one with the <strong>highest interest rate</strong>. Once that debt is cleared, you roll that full payment — minimums plus your extra — onto the next highest-rate debt.</p>
       <p>The debt snowball takes the opposite approach: you focus on your <strong>smallest balance</strong> first, regardless of interest rate. You still pay minimums on everything else, but your extra payment goes to the debt with the lowest balance. This creates quick wins that can help motivation.</p>
-      <p>Our <a href="/blog/1000-uk-debt-scenarios-avalanche-vs-snowball-study.html">study of 1,000 simulated UK debt portfolios</a> found avalanche produced strictly lower total interest in <strong>85.4% of scenarios</strong>, with a median saving of £679 vs snowball. But the best method is still the one you will stick to consistently.</p>
+      <p>Our <a href="/blog/1000-uk-debt-scenarios-avalanche-vs-snowball-study.html">study of 1,000 simulated UK debt portfolios</a> found avalanche produced strictly lower total interest in <strong>86.3% of scenarios</strong>, with a median saving of £413 vs snowball. But the best method is still the one you will stick to consistently.</p>
       <table class="compare-table" aria-label="Avalanche vs snowball quick comparison">
         <thead>
           <tr><th>Factor</th><th class="avl">Avalanche</th><th class="snw">Snowball</th></tr>
@@ -508,7 +509,7 @@ function loadStateFromURL() {
 const defaultDebts = [
   { id: 1, name: 'Credit Card', balance: 3500, rate: 22.9, minPayment: 70 },
   { id: 2, name: 'Personal Loan', balance: 8000, rate: 9.9, minPayment: 180 },
-  { id: 3, name: 'Store Card', balance: 900, rate: 34.9, minPayment: 25 },
+  { id: 3, name: 'Store Card', balance: 900, rate: 34.9, minPayment: 35 },
 ];
 
 if (!loadStateFromURL()) { debts = [...defaultDebts]; }
@@ -594,10 +595,11 @@ function checkWarnings(validDebts) {
   }
 }
 
-function simulate(debtList, extra, priorityFn) {
+function simulate(debtList, extra, priorityFn, rollover = true) {
   let state = debtList.map(d => ({ ...d, rate: d.rate / 100 / 12, paidOffMonth: null }));
   let totalInterest = 0, month = 0, balanceHistory = [];
   const MAX_MONTHS = 600; // Cap at 50 years to prevent infinite loops
+  const budget = extra + debtList.reduce((s, d) => s + d.minPayment, 0);
 
   while (state.some(d => d.balance > 0) && month < MAX_MONTHS) {
     month++;
@@ -609,22 +611,16 @@ function simulate(debtList, extra, priorityFn) {
       }
     });
 
-    let remaining = extra;
-    state.forEach(d => {
-      if (d.balance > 0) {
-        const pay = Math.min(d.balance, d.minPayment);
-        d.balance = Math.max(0, d.balance - pay);
-        if (d.balance === 0 && d.paidOffMonth === null) d.paidOffMonth = month;
-      }
-    });
-
-    const active = state.filter(d => d.balance > 0).sort(priorityFn);
-    if (active.length > 0 && remaining > 0) {
-      const target = active[0];
-      const pay = Math.min(target.balance, remaining);
-      target.balance = Math.max(0, target.balance - pay);
-      if (target.balance === 0 && target.paidOffMonth === null) target.paidOffMonth = month;
-    }
+    // The monthly budget stays the same, so a cleared debt's minimum rolls on to the next
+    let remaining = budget;
+    const pay = (d, amount) => {
+      const paid = Math.min(d.balance, amount, remaining);
+      d.balance = d.balance - paid < 0.005 ? 0 : d.balance - paid;
+      remaining -= paid;
+      if (d.balance === 0 && d.paidOffMonth === null) d.paidOffMonth = month;
+    };
+    state.forEach(d => { if (d.balance > 0) pay(d, d.minPayment); });
+    if (rollover) state.filter(d => d.balance > 0).sort(priorityFn).forEach(d => pay(d, remaining));
     balanceHistory.push(state.reduce((s, d) => s + d.balance, 0));
   }
   return { months: month, totalInterest: Math.round(totalInterest), balanceHistory, payoffOrder: [...state].sort((a, b) => (a.paidOffMonth || 999) - (b.paidOffMonth || 999)), hitMax: month >= MAX_MONTHS };
@@ -650,7 +646,7 @@ function calculate() {
 
   const avalanche = simulate(valid, extra, (a, b) => b.rate - a.rate);
   const snowball  = simulate(valid, extra, (a, b) => a.balance - b.balance);
-  const baseline  = simulate(valid, 0, (a, b) => b.rate - a.rate); // Minimums only
+  const baseline  = simulate(valid, 0, (a, b) => b.rate - a.rate, false); // Minimums only
 
   renderResults(avalanche, snowball, baseline, extra);
   const resultsEl = document.getElementById('results');
@@ -697,9 +693,13 @@ function renderResults(av, sn, base, extraAmt) {
   const tipBox = document.getElementById('tipBox');
   const diffFmt = fmt(diff);
   const savedFmt = fmt(savedVsBase);
-  let tipHTML = `<strong>💡 Strategy Tip:</strong> The Avalanche method saves you <strong>${escapeHtml(currencySymbol)}${escapeHtml(diffFmt)}</strong> vs Snowball. `;
+  let tipHTML = Math.round(diff) === 0 ? `<strong>💡 Strategy Tip:</strong> Both methods cost the same for these debts. ` : `<strong>💡 Strategy Tip:</strong> The Avalanche method saves you <strong>${escapeHtml(currencySymbol)}${escapeHtml(diffFmt)}</strong> vs Snowball. `;
   if (extraAmt > 0 && savedVsBase > 0) {
-    tipHTML += `<div class="hero-stat">🚀 By paying an extra ${escapeHtml(currencySymbol)}${escapeHtml(String(extraAmt))}/mo, you are saving <strong>${escapeHtml(currencySymbol)}${escapeHtml(savedFmt)}</strong> in interest and shaving <strong>${escapeHtml(monthsToStr(monthsSaved))}</strong> off your timeline compared to just paying the minimums!</div>`;
+    if (base.hitMax) {
+        tipHTML += `<div class="hero-stat">⚠️ On minimum payments alone these debts would never be cleared. With your extra payment you are debt-free in <strong>${escapeHtml(monthsToStr(av.months))}</strong>.</div>`;
+      } else {
+        tipHTML += `<div class="hero-stat">🚀 By paying an extra ${escapeHtml(currencySymbol)}${escapeHtml(String(extraAmt))}/mo, you are saving <strong>${escapeHtml(currencySymbol)}${escapeHtml(savedFmt)}</strong> in interest and shaving <strong>${escapeHtml(monthsToStr(monthsSaved))}</strong> off your timeline compared to just paying the minimums!</div>`;
+      }
   }
   tipBox.innerHTML = tipHTML;
 

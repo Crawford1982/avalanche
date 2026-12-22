@@ -159,7 +159,8 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     .skip-link { position: absolute; top: -100px; left: 16px; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; z-index: 100; transition: top 0.2s; }
     .skip-link:focus { top: 16px; outline: 2px solid var(--text); outline-offset: 2px; }
     @media (max-width: 500px) { .compare-grid { grid-template-columns: 1fr; } }
-  </style>
+    .label + .value { margin-left: 12px; text-align: right; }
+</style>
 
 <script src="/consent.js" data-ga-id="G-3BE3PP167W" data-adsense="ca-pub-7456369134052118"></script>
 </head>
@@ -203,23 +204,23 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       </thead>
       <tbody>
         <tr><td>Overdraft</td><td class="mono">£1,200</td><td class="bad mono">39.9% EAR</td><td class="mono">£40</td></tr>
-        <tr><td>Credit card</td><td class="mono">£3,800</td><td class="bad mono">22.9% APR</td><td class="mono">£80</td></tr>
-        <tr><td>Store card</td><td class="mono">£3,000</td><td class="bad mono">34.9% APR</td><td class="mono">£75</td></tr>
-        <tr><td><strong>Total</strong></td><td class="mono"><strong>£8,000</strong></td><td>Weighted avg ~29%</td><td class="mono"><strong>£195</strong></td></tr>
+        <tr><td>Credit card</td><td class="mono">£3,800</td><td class="bad mono">22.9% APR</td><td class="mono">£90</td></tr>
+        <tr><td>Store card</td><td class="mono">£3,000</td><td class="bad mono">34.9% APR</td><td class="mono">£110</td></tr>
+        <tr><td><strong>Total</strong></td><td class="mono"><strong>£8,000</strong></td><td>Weighted avg ~30%</td><td class="mono"><strong>£240</strong></td></tr>
       </tbody>
     </table>
 
-    <p>With £300/month total — £105 above the minimums — and using the debt avalanche (overdraft first at 39.9%, then store card at 34.9%, then credit card at 22.9%), here is what the three strategies look like:</p>
+    <p>With £300/month total — £60 above the minimums — and using the debt avalanche (overdraft first at 39.9%, then store card at 34.9%, then credit card at 22.9%), here is what the three strategies look like:</p>
 
     <div class="cost-comparison">
       <h3>Strategy comparison: same £300/month budget</h3>
       <div class="cost-row">
         <span class="label">DIY — Debt Avalanche (optimal order)</span>
-        <span class="value good">~£2,650 interest · ~32 months</span>
+        <span class="value good">~£4,700 interest · ~43 months</span>
       </div>
       <div class="cost-row">
         <span class="label">DIY — Debt Snowball (smallest first)</span>
-        <span class="value">~£2,890 interest · ~33 months</span>
+        <span class="value">~£4,700 interest · ~43 months (same order here)</span>
       </div>
       <div class="cost-row">
         <span class="label">Consolidation loan at 9.9% APR / 36 months</span>
@@ -231,19 +232,19 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       </div>
       <div class="cost-row">
         <span class="label">Consolidation loan at 19.9% APR / 36 months</span>
-        <span class="value bad">~£2,680 interest · 36 months</span>
+        <span class="value good">~£2,690 interest · 36 months</span>
       </div>
       <div class="cost-row">
         <span class="label">Consolidation loan at 24.9% APR / 36 months</span>
-        <span class="value bad">~£3,420 interest · 36 months</span>
+        <span class="value good">~£3,440 interest · 36 months</span>
       </div>
     </div>
     <p style="font-size:0.82rem;color:var(--muted);">Illustrative figures based on the avalanche calculation engine. Actual figures depend on exact minimum payment structure and monthly balance movements.</p>
 
-    <p>The conclusion is clear: a consolidation loan at <strong>9.9% APR</strong> or <strong>14.9% APR</strong> meaningfully beats DIY avalanche on total interest. At <strong>19.9% APR</strong>, it roughly ties. At <strong>24.9% APR or above</strong>, the consolidation loan costs more than just clearing the debts in the right order yourself. For someone with a strong credit score who qualifies for 6–10% APR, consolidation can save over £1,000 in interest. For someone with a patchy credit history who is offered 25%+, DIY avalanche is the better deal.</p>
+    <p>On these numbers a consolidation loan costs less interest than DIY avalanche at every rate shown, because the existing debts average about 30% APR. The catch is the payment: over 36 months the loan needs about £258 a month at 9.9% APR and £277 at 14.9%, both inside the £300 budget, but about £297 at 19.9% and £318 at 24.9%, which is more than the budget. If you are quoted a higher rate or a longer term, work out the total repayable before you assume it is cheaper.</p>
 
     <h2>The break-even APR</h2>
-    <p>For this scenario, the break-even APR — the consolidation loan rate where DIY avalanche and consolidation cost the same — is approximately <strong>19–20% APR over 36 months</strong>. At any rate below that, consolidation wins. At any rate above it, avalanche wins. The break-even rate varies with your debt mix; the higher your existing APRs and the more aggressively you can pay, the higher the break-even rate becomes.</p>
+    <p>For this scenario, the break-even APR (the loan rate where a consolidation loan repaid at the same £300 a month costs the same interest as DIY avalanche) is roughly <strong>30% APR</strong>. Below that, consolidation wins; above it, avalanche wins. The break-even rate varies with your debt mix: the higher your existing APRs, the higher it is.</p>
     <p>A quick way to estimate your personal break-even rate: <strong>calculate your weighted average APR</strong> across existing debts (each balance × its APR, total divided by total balance). If a consolidation loan is offered at meaningfully below your weighted average APR and you will not extend the term significantly, it will likely save money. If the loan APR is within 2–3% of your weighted average, it is a marginal call at best.</p>
 
     <h2>The monthly payment trap</h2>
@@ -352,7 +353,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <h2>Key takeaways</h2>
     <ul>
       <li>Consolidation is cheaper than DIY avalanche only if the loan APR is meaningfully below your weighted average APR across all existing debts — and the term is not dramatically extended.</li>
-      <li>For this £8,000 example: consolidation at 9.9% APR saves over £1,300 vs avalanche; at 24.9% APR it costs £770 more.</li>
+      <li>For this £8,000 example: a 36-month loan at 9.9% APR saves about £3,400 in interest against avalanche; at 24.9% APR it saves about £1,300 but needs £318 a month rather than £300.</li>
       <li>Always compare <strong>total amount repayable</strong>, not monthly payment. A lower payment over a longer term almost always costs more in total.</li>
       <li>The biggest risk is re-borrowing on old accounts. Close or freeze accounts immediately after paying them off.</li>
       <li>Secured consolidation (borrowing against your home) is a fundamentally different risk. Always get regulated advice first.</li>
